@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Dari Hati</title>
+    <link rel="stylesheet" href="Konsan.css">
+</head>
+<body>
+
+    <div id="overlay">
+        <div class="glass-card">
+            <p>Satu lagi buat kamu...</p>
+            <button id="start-btn">Teken Dongs</button>
+        </div>
+    </div>
+
+    <div id="music-badge" class="music-badge">
+        <span class="disc">💿</span>
+        <div class="music-text">
+            <b>Perfection</b>
+            <span>Now Playing</span>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <main class="main-viewport">
+        <div class="content-card" id="step-typing" style="display: none;">
+            <div class="letter-header">
+                <div class="profile-frame">
+                    <img src="KITA.jpeg" alt="Atu">
+                </div>
+                <div class="heart-icon">❤️</div>
+            </div>
+            <div class="typing-wrapper">
+                <p id="typed-text"></p><span class="cursor">|</span>
+            </div>
+            <div class="letter-footer">
+                <button id="to-gallery" class="btn-primary" style="display: none;">
+                    Lanjut
+                </button>
+            </div>
+        </div>
+
+        <div class="content-card" id="step-gallery" style="display: none;">
+            <h2 class="title">Hepi Hepi Hepi ❤️</h2>
+            <div class="polaroid-wrapper">
+                <div class="polaroid p1"><img src="memory (1).jpg"><p>Us</p></div>
+                <div class="polaroid p2"><img src="Memoar.jpg"><p>Love</p></div>
+                <div class="polaroid p5"><img src="Telmi.JPG"><p>Atu ✨</p></div>
+            </div>
+            <button id="to-video" class="btn-primary">Lanjut</button>
+        </div>
+
+        <div class="content-card" id="step-video" style="display: none;">
+            <h2 class="title">Video Aja Si..</h2>
+            <div class="video-frame">
+                <video id="pribadi-video" controls>
+                    <source src="video-kamu.mp4" type="video/mp4">
+                </video>
+            </div>
+            <p class="wish">Happy Birthday, Atu!</p>
+        </div>
+    </main>
+
+    <div id="win-screen" style="display: none; opacity: 0; flex-direction: column;">
+        <h1 id="win-main-text">Almost there...</h1>
+        <div class="win-loader"></div>
+        <p id="win-sub-text">Please don't turn off your feelings.</p>
+        </div>
+
+    <div id="curhat-modal" class="curhat-overlay" style="display:none;">
+        <div class="curhat-card">
+            <div id="curhat-step-1" class="curhat-content">
+                <h3>Apa pendapat kamu tentang aku? </h3>
+                <textarea id="ans-1" placeholder="Ceritain aja sejujurnya..."></textarea>
+                <button class="btn-next-curhat" onclick="nextCurhat()">Lanjut →</button>
+            </div>
+            <div id="curhat-step-2" class="curhat-content" style="display:none;">
+                <h3>Apa yang paling bikin kamu kesel sama aku? </h3>
+                <textarea id="ans-2" placeholder="Tumpahin semuanya di sini..."></textarea>
+                <button class="btn-next-curhat" onclick="nextCurhat()">Satu lagi... →</button>
+            </div>
+            <div id="curhat-step-3" class="curhat-content" style="display:none;">
+                <h3>Apa harapan kamu buat kita ke depannya? </h3>
+                <textarea id="ans-3" placeholder="Semoga kita..."></textarea>
+                <button class="btn-next-curhat" onclick="nextCurhat()">Kirim ke Waya ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="konz.js"></script>
+</body>
+</html>

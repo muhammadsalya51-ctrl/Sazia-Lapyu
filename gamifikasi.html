@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Catch Me If You Can | For Atu</title>
+    <link rel="stylesheet" href="Tai.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body class="game-page">
+
+    <div class="bg-glow"></div>
+
+    <header class="game-header">
+        <div class="score-container">
+            <span class="label">Foto Terkumpul</span>
+            <div class="score-wrapper">
+                <span id="score-val">0</span><span class="goal">/10</span>
+            </div>
+        </div>
+        <p class="game-hint">Tangkap 10 foto yang melayang!</p>
+    </header>
+
+    <main id="game-arena" class="arena"></main>
+
+    <div id="success-screen" class="overlay-hidden">
+        <div class="success-card">
+            <div class="icon-win">!!!</div> 
+            <h2 class="script-font">You caught all of me!</h2>
+            <p>Hebat banget kamu berhasil tangkepin semua foto aku!</p>
+            
+            <button onclick="location.href='moodpicker.html'" class="btn-unlock">
+                Lanjut Seng 
+            </button>
+        </div>
+    </div>
+
+    <div id="audio-assets" style="display:none;">
+        <audio id="sfx-pop" src="pop.mp3" preload="auto"></audio>
+        <audio id="sfx-win-layer1" src="prok.mp3" preload="auto"></audio>
+        <audio id="sfx-win-layer2" src="yipie.mp3" preload="auto"></audio>
+    </div>
+
+    <script src="Berak.js"></script>
+</body>
+</html>

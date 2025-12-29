@@ -1,0 +1,393 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle, #2e004e 0%, #050010 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+/* --- LAYAR AWAL (Satu Lagi Buat Kamu) --- */
+#overlay { 
+    position: fixed; 
+    inset: 0; 
+    /* Efek violet gradasi yang memancar dari tengah */
+    background: radial-gradient(circle at center, #4a0072 0%, #050010 70%);
+    z-index: 10001; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    animation: glowCenter 4s ease-in-out infinite alternate;
+}
+
+/* Animasi untuk efek glow di tengah layar awal */
+@keyframes glowCenter {
+    from { background: radial-gradient(circle at center, #3a005c 0%, #050010 80%); }
+    to { background: radial-gradient(circle at center, #5e0091 0%, #050010 60%); }
+}
+
+/* --- BADGE MUSIK --- */
+/* --- MODERN MUSIC BADGE (DYNAMIC ISLAND STYLE) --- */
+.music-badge {
+    position: fixed; 
+    /* Mulai dari atas layar (sembunyi) */
+    top: -100px; 
+    left: 50%;
+    transform: translateX(-50%); /* Posisi tengah atas agar modern */
+    
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    padding: 10px 22px;
+    border-radius: 100px;
+    display: flex; 
+    align-items: center; 
+    gap: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    
+    /* Transisi smooth dengan efek bounce saat meluncur */
+    transition: top 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+/* Class pemicu muncul (dipanggil lewat JS) */
+.music-badge.active {
+    top: 25px; 
+}
+
+/* Animasi Piringan Hitam (Disc) */
+.disc { 
+    font-size: 1.3rem;
+    color: #ff9a9e; 
+    display: inline-block;
+    animation: rotate 4s linear infinite;
+    filter: drop-shadow(0 0 8px rgba(255, 154, 158, 0.4));
+}
+
+.music-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.music-text b { 
+    font-size: 0.75rem; 
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #ffffff; 
+    margin-bottom: 2px;
+}
+
+.music-text span { 
+    font-size: 0.6rem; 
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.5); 
+    letter-spacing: 0.5px;
+}
+
+/* Keyframe Rotasi Disc */
+@keyframes rotate { 
+    from { transform: rotate(0deg); } 
+    to { transform: rotate(360deg); } 
+}
+
+/* Garis visualizer kecil di samping teks (opsional, bikin makin modern) */
+.music-text::after {
+    content: '';
+    width: 20px;
+    height: 2px;
+    background: #ff9a9e;
+    display: block;
+    margin-top: 4px;
+    border-radius: 2px;
+    opacity: 0.6;
+}
+
+@keyframes rotate { 
+    from { transform: rotate(0deg); } 
+    to { transform: rotate(360deg); } 
+}
+
+/* --- CONTAINER UTAMA --- */
+/* --- SURAT / TYPING PAGE STYLE --- */
+.content-card {
+    width: 90%;
+    max-width: 400px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 40px 30px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    position: relative;
+}
+
+/* Header Surat */
+.letter-header {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.profile-frame {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto;
+    border-radius: 50%;
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.heart-icon {
+    position: absolute;
+    bottom: -5px;
+    right: 35%;
+    background: #ff9a9e;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    border: 2px solid #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Teks Surat */
+.typing-wrapper {
+    min-height: 120px; /* Jaga tinggi agar tombol tidak lompat saat teks muncul */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#typed-text {
+    font-size: 1rem;
+    line-height: 1.8;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.cursor {
+    color: #ff9a9e;
+    font-weight: bold;
+    margin-left: 2px;
+    animation: blink 0.8s infinite;
+}
+
+/* Tombol Lanjut */
+.btn-primary {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    color: #4a0072;
+    padding: 14px 25px;
+    border-radius: 50px;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(255, 154, 158, 0.3);
+    opacity: 0; /* Mulai dari transparan */
+    animation: fadeInUp 0.5s forwards;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(255, 154, 158, 0.4);
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- VIDEO FRAME (DIKUNCI) --- */
+.video-frame {
+    width: 100%;
+    max-width: 320px;
+    margin: 20px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+video { width: 100%; display: block; }
+
+/* --- TOMBOL --- */
+.btn-primary, #start-btn {
+    width: 100%; padding: 15px; margin-top: 20px;
+    border-radius: 50px; border: none;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    color: #4a0072; font-weight: bold; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 154, 158, 0.3);
+}
+
+/* --- ALMOST THERE (GRADASI ANIMASI VIOLET DARK) --- */
+#win-screen {
+    position: fixed; 
+    inset: 0; 
+    /* Gradasi Animasi Violet Dark */
+    background: linear-gradient(-45deg, #0a001a, #2e004e, #1a0033, #4a0072);
+    background-size: 400% 400%; /* Penting agar gradasi bisa bergerak */
+    display: none; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;
+    z-index: 9999; 
+    opacity: 0; 
+    transition: 1.5s;
+    animation: gradientMove 10s ease infinite;
+}
+
+/* Animasi gradasi bergerak untuk layar Almost There */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.win-loader { 
+    width: 45px; height: 45px; 
+    border: 4px solid rgba(255,255,255,0.2); 
+    border-top-color: #fff; 
+    border-radius: 50%; 
+    animation: rotate 1s linear infinite; 
+    margin-bottom: 20px;
+}
+
+/* Polaroid & Profil tetep aman */
+.profile-frame { width: 130px; height: 130px; margin: 0 auto 20px; border-radius: 20px; overflow: hidden; border: 3px solid rgba(255, 255, 255, 0.2); }
+.profile-frame img { width: 100%; height: 100%; object-fit: cover; }
+.polaroid-wrapper { position: relative; height: 300px; margin: 20px 0; }
+.polaroid { position: absolute; width: 130px; background: white; padding: 8px 8px 22px; left: 50%; margin-left: -65px; box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+.polaroid img { width: 100%; height: 100px; object-fit: cover; }
+.polaroid p { color: #333; font-size: 0.7rem; margin-top: 5px; font-weight: 600; }
+.p1 { transform: rotate(-10deg) translate(-50px, 0); }
+.p2 { transform: rotate(10deg) translate(60px, 20px); }
+.p5 { z-index: 5; transform: translateY(60px); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rotate { to { transform: rotate(360deg); } }
+
+/* --- TAMBAHAN UNTUK SESI CURHAT --- */
+
+/* Tombol Muncul di Win Screen */
+.btn-curhat-style {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    color: #4a0072;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 154, 158, 0.4);
+    transition: all 0.3s ease;
+    animation: fadeInUp 1s ease forwards;
+}
+
+.btn-curhat-style:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(255, 154, 158, 0.5);
+}
+
+/* Modal Overlay (Menutupi Seluruh Layar) */
+.curhat-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 0, 16, 0.85);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    z-index: 10002; /* Harus lebih tinggi dari win-screen */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Kartu Curhat (Glassmorphism White) */
+.curhat-card {
+    width: 90%;
+    max-width: 380px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 35px 25px;
+    border-radius: 30px;
+    text-align: center;
+    color: #333;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.curhat-card h3 {
+    font-size: 1.1rem;
+    color: #4a0072;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* Input Area */
+.curhat-card textarea {
+    width: 100%;
+    height: 120px;
+    background: #f8f1ff;
+    border: 2px solid #e0cffc;
+    border-radius: 15px;
+    padding: 15px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    color: #333;
+    resize: none;
+    outline: none;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.curhat-card textarea:focus {
+    border-color: #ff9a9e;
+    background: #fff;
+}
+
+/* Tombol di dalam Modal */
+.btn-next-curhat {
+    background: #4a0072;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 14px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-next-curhat:hover {
+    background: #6a0dad;
+    letter-spacing: 1px;
+}
+
+/* Animasi Masuk Modal */
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}

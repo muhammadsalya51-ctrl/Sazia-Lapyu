@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Small Things</title>
+    <link rel="stylesheet" href="Jakur.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body id="body-bg">
+    
+    <div class="pink-explosion" id="pink-layer"></div>
+
+    <div class="container">
+        
+        <div class="main-card" id="main-content">
+            <div class="header">
+                <h2 class="script-font">The Small Things</h2>
+                <div class="line-divider"></div>
+            </div>
+
+            <div class="vn-display">
+                <p class="instruction">Ada sesuatu yang aku simpan rapi di sini...</p>
+                
+                <div class="player-container">
+                    <p class="vn-title">Voice Note paling lucu, mau tau?</p>
+                    
+                    <audio id="vn-audio">
+                        <source src="Voice-note.mp3" type="audio/mpeg">
+                    </audio>
+
+                    <div class="button-wrapper">
+                        <button id="play-btn" class="circle-play">
+                            <span id="icon-status">▶</span>
+                        </button>
+                        <span class="status-text">Ketuk untuk dengar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="text-animation-overlay" class="text-overlay">
+            <h1 id="zoom-text" class="zoom-text-effect">Lucu banget kan?</h1>
+        </div>
+
+        <div id="final-action" class="final-step">
+            <button onclick="window.location.href='gamifikasi.html'" class="btn-next">Lanjut Seng</button>
+        </div>
+
+    </div>
+
+    <script src="Japa.js"></script>
+</body>
+</html>

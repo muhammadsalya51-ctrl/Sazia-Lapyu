@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How's Your Day? | Page 4</title>
+    <link rel="stylesheet" href="rar.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body class="mood-page">
+
+    <div class="mood-container">
+        <header class="mood-header">
+            <h1 class="script-font">Awooo</h1>
+            <p>Gimana perasaan kamu hari ini?</p>
+        </header>
+
+        <div class="mood-options">
+            <button class="mood-btn" onclick="showMood('happy')">😊 Senang</button>
+            <button class="mood-btn" onclick="showMood('sad')">😢 Sedih</button>
+            <button class="mood-btn" onclick="showMood('tired')">😫 Capek</button>
+            <button class="mood-btn" onclick="showMood('miss')">💖 Kangen</button>
+        </div>
+
+        <div id="mood-response" class="response-box hidden">
+            <div class="response-content">
+                <p id="mood-text"></p>
+                <div class="mood-deco"></div>
+            </div>
+        </div>
+
+        <footer class="mood-footer hidden" id="mood-footer">
+            <button onclick="location.href='page7.html'" class="btn-next">
+                Apapun itu, aku punya sesuatu buat kamu...
+            </button>
+        </footer>
+    </div>
+
+    <script src="tompel.js"></script>
+</body>
+</html>

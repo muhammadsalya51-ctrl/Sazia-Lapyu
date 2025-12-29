@@ -1,0 +1,126 @@
+/* --- Mood Page Styles --- */
+.mood-page {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+}
+
+.mood-container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.6); /* Lebih transparan agar glassmorphism terasa */
+    padding: 40px 30px;
+    border-radius: 40px; /* Lebih melengkung seperti di screenshot */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+    width: 85%;
+    max-width: 420px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.mood-header h1 {
+    font-size: 2.8rem; /* Ukuran "Awooo" biar lebih pop-up */
+    margin-bottom: 5px;
+    color: #d63031;
+    font-weight: 600;
+}
+
+.mood-header p {
+    font-size: 0.9rem;
+    color: #636e72;
+    margin-bottom: 20px;
+}
+
+.mood-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Membagi 2 kolom pas */
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.mood-btn {
+    background: white;
+    border: 2px solid #ff9a9e;
+    padding: 14px 10px;
+    border-radius: 20px; /* Lebih rounded agar senada dengan container */
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-family: 'Poppins', sans-serif;
+    color: #2d3436;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Efek saat tombol diarahkan kursor */
+.mood-btn:hover {
+    background: #fff5f5;
+    border-color: #d63031;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(255, 154, 158, 0.2);
+}
+
+/* Efek saat tombol diklik (Feedback visual) */
+.mood-btn:active {
+    transform: scale(0.9);
+}
+
+/* --- Response Box (Hasil Klik) --- */
+.response-box {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    border-left: 6px solid #d63031;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    animation: slideUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+#mood-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #2d3436;
+    font-weight: 400;
+}
+
+/* --- Mood Footer (Tombol Lanjut) --- */
+.mood-footer {
+    margin-top: 25px;
+}
+
+.btn-next {
+    background: #d63031;
+    color: white;
+    border: none;
+    width: 100%; /* Tombol lebar penuh biar gampang dipencet di HP */
+    padding: 15px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(214, 48, 49, 0.25);
+    transition: 0.3s;
+}
+
+.btn-next:hover {
+    background: #b21f1f;
+    transform: translateY(-2px);
+    box-shadow: 0 15px 30px rgba(214, 48, 49, 0.35);
+}
+
+/* --- Animations --- */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Utility --- */
+.hidden { display: none !important; }

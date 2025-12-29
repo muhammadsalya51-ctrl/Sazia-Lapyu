@@ -1,0 +1,159 @@
+/* --- 1. Layout Dasar Game --- */
+.game-page {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Background Decoration - Ditaruh di z-index paling bawah */
+.bg-glow {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2) 0%, transparent 70%);
+    z-index: 1; /* Paling belakang */
+    pointer-events: none; 
+}
+
+/* --- 2. Game Header (Glassmorphism Style) --- */
+.game-header {
+    position: fixed;
+    top: 30px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 100; /* Di atas arena tapi di bawah foto */
+    pointer-events: none; /* KRUSIAL: Agar klik tembus ke foto */
+}
+
+.score-container {
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    pointer-events: auto; 
+}
+
+.score-wrapper {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #fff; 
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+}
+
+.label {
+    display: block;
+    font-size: 0.7rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+.goal {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.1rem;
+}
+
+.game-hint {
+    margin-top: 15px;
+    font-size: 0.85rem;
+    color: #fff;
+    font-weight: 300;
+    background: rgba(0,0,0,0.1);
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+/* --- 3. Target Foto Melayang --- */
+.arena {
+    width: 100vw;
+    height: 100vh;
+    position: absolute; /* Ganti ke absolute agar tidak menggeser layout */
+    top: 0;
+    left: 0;
+    z-index: 50; 
+    pointer-events: none; /* Arena jangan menangkap klik */
+}
+
+.target-photo {
+    position: absolute;
+    width: 90px; 
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    cursor: pointer;
+    user-select: none;
+    touch-action: none;
+    z-index: 999 !important; /* Foto HARUS paling depan */
+    pointer-events: auto !important; 
+    animation: floatUp 5s ease-in forwards; 
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.target-photo:active {
+    transform: scale(0.8);
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+}
+
+/* --- 4. Success Overlay --- */
+#success-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255, 154, 158, 0.2); 
+    display: none; 
+    align-items: center;
+    justify-content: center;
+    z-index: 9999; /* Paling depan dari segalanya */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+/* Class pembantu untuk menyembunyikan overlay */
+.overlay-hidden {
+    display: none !important;
+}
+
+.success-card {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 40px; 
+    text-align: center;
+    width: 85%;
+    max-width: 400px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+.btn-unlock {
+    background: #d63031; 
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 25px;
+    width: 100%;
+}
+
+/* Audio Assets Hidden */
+#audio-assets {
+    display: none;
+}

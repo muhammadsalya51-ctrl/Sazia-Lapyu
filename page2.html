@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Momentos - Sazia Birthday</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: radial-gradient(circle, #ce93d8 0%, #4a0072 100%);
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        /* Ornamen Hujan Sakura */
+        .sakura {
+            position: fixed;
+            top: -10vh;
+            color: #ffcce6;
+            font-size: 1.2rem;
+            user-select: none;
+            pointer-events: none;
+            z-index: 0;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        h1.title {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 10;
+        }
+
+        /* Container Memori */
+        .memory-lane {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            z-index: 10;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+            transition: 0.3s;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Posisi Zigzag */
+        .memory-card.left { align-self: flex-start; border-bottom-left-radius: 2px; width: 85%; }
+        .memory-card.right { align-self: flex-end; border-bottom-right-radius: 2px; text-align: right; width: 85%; }
+
+        /* Icon Pemanis */
+        .icon {
+            position: absolute;
+            top: -20px;
+            background: white;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .left .icon { left: 15px; }
+        .right .icon { right: 15px; }
+
+        /* Pacing Animasi */
+        .memory-card:nth-child(1) { animation-delay: 0.8s; }
+        .memory-card:nth-child(2) { animation-delay: 2.5s; }
+        .memory-card:nth-child(3) { animation-delay: 4.2s; }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer-text {
+            margin: 50px 0 20px 0;
+            text-align: center;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 5.5s;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #f3e5f5 0%, #ce93d8 100%);
+            color: #4a0072;
+            padding: 15px 45px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 6.5s;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <h1 class="title">📸 Top Momentos With Atu 🌸</h1>
+
+    <div class="memory-lane">
+        <div class="memory-card left">
+            <div class="icon"></div>
+            <p>Masih inget gak pas kita pertama kali bahas <b>Kimetsu no Yaiba</b>? Niatnya cuma bahas OSIS, eh malah keterusan sampe bahas hal personal.</p>
+        </div>
+
+        <div class="memory-card right">
+            <div class="icon"></div>
+            <p>Momen pas kita pertama kali pegangan tangan, sampe pas boncengan motor bareng. Inget gak betapa tengilnya kita waktu itu?</p>
+        </div>
+
+        <div class="memory-card left">
+            <div class="icon"></div>
+            <p>Semua kenangan kecil itu berkesan banget buat aku. Aku harap kamu ngerasain hal yang sama, dan semuanya tersimpan rapi selamanya.</p>
+        </div>
+    </div>
+
+    <p class="footer-text">Siap buat liat kejutan selanjutnya?</p>
+    <button class="btn-next" onclick="window.location.href='page4.html'">Lanjut!</button>
+
+    <script>
+        function createSakura() {
+            const sakura = document.createElement('div');
+            sakura.classList.add('sakura');
+            sakura.innerHTML = '🌸';
+            sakura.style.left = Math.random() * 100 + 'vw';
+            sakura.style.animationDuration = Math.random() * 3 + 4 + 's';
+            sakura.style.opacity = Math.random();
+            document.body.appendChild(sakura);
+            setTimeout(() => { sakura.remove(); }, 6000);
+        }
+        setInterval(createSakura, 300);
+    </script>
+</body>
+</html>
